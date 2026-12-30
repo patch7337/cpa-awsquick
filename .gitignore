@@ -1,0 +1,45 @@
+# 编译产物与二进制
+*.dll
+*.so
+*.dylib
+*.exe
+*.out
+*.h
+bin/
+dist/
+build/
+
+# 本地凭据、数据库与运行配置
+.env
+.env.*
+!.env.example
+!.env*.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+auths/
+config.local.yaml
+config.local.yml
+session*.json
+
+# 日志、验收产物与临时目录
+logs/
+*.log
+.tmp/
+.worktree/
+artifacts/verify/
+artifacts/dogfood/
+artifacts/private/
+artifacts/agent-log/raw/
+artifacts/agent-notes/
+
+# 编辑器与系统缓存
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
