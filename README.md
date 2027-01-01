@@ -17,6 +17,7 @@ Download the archive for your platform from [Releases](https://github.com/patch7
 | macOS Intel | `cpa-awsquick_<version>_darwin_amd64.zip` | `cpa-awsquick.dylib` |
 | macOS Apple Silicon | `cpa-awsquick_<version>_darwin_arm64.zip` | `cpa-awsquick.dylib` |
 | Windows amd64 | `cpa-awsquick_<version>_windows_amd64.zip` | `cpa-awsquick.dll` |
+| Windows arm64 | `cpa-awsquick_<version>_windows_arm64.zip` | `cpa-awsquick.dll` |
 
 Each archive holds exactly one file, the library, at its root. `checksums.txt` lists the SHA-256 of every archive. The plugin is also listed in the [CLIProxyAPI plugin store](https://github.com/router-for-me/CLIProxyAPI-Plugins-Store), so CLIProxyAPI's plugin manager can install and update it for you.
 
@@ -79,7 +80,7 @@ cd src
 go build -buildmode=c-shared -o ../dist/cpa-awsquick.so ./cmd/plugin
 ```
 
-Set `GOOS` / `GOARCH` for other targets. `scripts/package-release.sh` builds all five release targets and writes the archives and `checksums.txt`; `scripts/package-release.ps1` is the Windows equivalent.
+Set `GOOS` / `GOARCH` (and `CC` when cross-compiling) for other targets. `scripts/package-release.sh` packages Unix and cross-compiled targets into flat archives and updates `checksums.txt`; `scripts/package-release.ps1` packages Windows targets (`-GoArch amd64` or `arm64`).
 
 ```sh
 go vet ./... && go test -race -count=1 ./...   # from src/

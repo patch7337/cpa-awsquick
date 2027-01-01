@@ -85,7 +85,7 @@ import (
 	"github.com/cpa-awsquick/cpa-awsquick/internal/transport"
 )
 
-var pluginVersion = "0.9.34"
+var pluginVersion = "0.9.35"
 
 const (
 	pluginName         = "cpa-awsquick"

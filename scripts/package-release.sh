@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION="0.9.34"
+VERSION="0.9.35"
 OUTPUT_DIR=""
 
 while [[ $# -gt 0 ]]; do
@@ -46,10 +46,11 @@ GOOS_VAL="${GOOS:-$(go env GOOS)}"
 GOARCH_VAL="${GOARCH:-$(go env GOARCH)}"
 
 case "${GOOS_VAL}" in
-  darwin) EXT=".dylib" ;;
-  linux)  EXT=".so" ;;
+  darwin)  EXT=".dylib" ;;
+  linux)   EXT=".so" ;;
+  windows) EXT=".dll" ;;
   *)
-    echo "Unsupported Unix GOOS: ${GOOS_VAL}" >&2
+    echo "Unsupported GOOS: ${GOOS_VAL}" >&2
     exit 1
     ;;
 esac
@@ -72,7 +73,7 @@ CHECKSUMS_PATH="${RESOLVED_OUT}/checksums.txt"
   if [[ "${GOARCH_VAL}" == "amd64" ]]; then
     export GOAMD64=v1
     export CGO_CFLAGS="-march=x86-64${CGO_CFLAGS:+ ${CGO_CFLAGS}}"
-  elif [[ "${GOOS_VAL}" == "linux" && "${GOARCH_VAL}" == "arm64" ]]; then
+  elif [[ "${GOARCH_VAL}" == "arm64" && ( "${GOOS_VAL}" == "linux" || "${GOOS_VAL}" == "windows" ) ]]; then
     export GOARM64=v8.0
     export CGO_CFLAGS="-march=armv8-a${CGO_CFLAGS:+ ${CGO_CFLAGS}}"
   fi
